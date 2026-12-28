@@ -71,7 +71,8 @@ automatically** and notifies you. An ambiguous name leaves a model dropdown +
   reports one). Right-click cycles icon only, one percentage, and all three
   percentages with circled L/R and case icons, and saves the choice. Each battery on the
   home page has an compact row with a circled L/R or case icon, label, thin theme-colored bar, and right-aligned percentage. A low
-  reading colors the bar indicator with the theme's alert color.
+  reading colors the bar indicator with the theme's alert color. Not every model
+  reports the case battery; the case entry is hidden then.
 - **Sound mode** — ANC, Transparency or Normal — uses circular person icons above the labels in the Sound Mode section, with
   `n`/`t`/`o` shortcuts. Manual ANC intensity and transparency type stay on the
   main page. Selecting ANC also reveals its algorithm (Manual / Adaptive /

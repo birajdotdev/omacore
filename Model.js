@@ -218,6 +218,7 @@ function statusFromMap(map) {
   status.ancMode = String(map[SETTING_AMBIENT_SOUND_MODE] || "")
   status.leftLevel = levelFromFraction(map[SETTING_BATTERY_LEFT])
   status.rightLevel = levelFromFraction(map[SETTING_BATTERY_RIGHT])
+  status.caseBatterySupported = has(map, SETTING_BATTERY_CASE)
   status.caseLevel = levelFromFraction(map[SETTING_BATTERY_CASE])
   status.leftCharging = boolFromString(map[SETTING_CHARGING_LEFT])
   status.rightCharging = boolFromString(map[SETTING_CHARGING_RIGHT])
@@ -280,6 +281,7 @@ function defaultStatus() {
     ancMode: "",
     leftLevel: LEVEL_UNKNOWN,
     rightLevel: LEVEL_UNKNOWN,
+    caseBatterySupported: false,
     caseLevel: LEVEL_UNKNOWN,
     leftCharging: false,
     rightCharging: false,
@@ -445,9 +447,10 @@ function batteryDisplayMode(value) {
   var mode = Number(value)
   return mode === 0 || mode === 1 || mode === 2 ? mode : 1
 }
-function barBatteryText(mode, left, right, caseLevel) {
+function barBatteryText(mode, left, right, caseLevel, caseSupported) {
   function percent(level) { return level === LEVEL_UNKNOWN ? "—" : level + "%" }
   if (mode === 0) return ""
-  if (mode === 2) return "L " + percent(left) + " · R " + percent(right) + " · C " + percent(caseLevel)
+  if (mode === 2) return "L " + percent(left) + " · R " + percent(right)
+    + (caseSupported === false ? "" : " · C " + percent(caseLevel))
   return percent(barBatteryLevel(left, right, caseLevel))
 }

@@ -153,8 +153,8 @@ Panel {
   property int pendingBatteryDisplay: -1
   readonly property int batteryDisplayMode: pendingBatteryDisplay >= 0 ? pendingBatteryDisplay : Model.batteryDisplayMode(setting("batteryDisplayMode", showBatteryPercent ? 1 : 0))
   readonly property bool barBatteryVisible: batteryDisplayMode !== 0 && pods.hasEarbuds
-  readonly property string barBatteryText: Model.barBatteryText(batteryDisplayMode, pods.leftLevel, pods.rightLevel, pods.caseLevel)
-  TextMetrics { id: batteryTextMetrics; text: root.batteryDisplayMode === 2 ? [pods.leftLevel, pods.rightLevel, pods.caseLevel].map(function (level) { return level < 0 ? "—" : level + "%" }).join("") : root.barBatteryText; font.family: root.fontFamily; font.pixelSize: Style.font.caption }
+  readonly property string barBatteryText: Model.barBatteryText(batteryDisplayMode, pods.leftLevel, pods.rightLevel, pods.caseLevel, pods.caseBatterySupported)
+  TextMetrics { id: batteryTextMetrics; text: root.batteryDisplayMode === 2 ? [pods.leftLevel, pods.rightLevel].concat(pods.caseBatterySupported ? [pods.caseLevel] : []).map(function (level) { return level < 0 ? "—" : level + "%" }).join("") : root.barBatteryText; font.family: root.fontFamily; font.pixelSize: Style.font.caption }
 
   readonly property color foreground: bar ? bar.foreground : Color.foreground
   readonly property color urgent: bar ? bar.urgent : Color.urgent
@@ -434,7 +434,7 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    slotSize: root.barBatteryVisible ? (bar && bar.vertical ? Style.space(root.batteryDisplayMode === 2 ? 112 : 42) : batteryTextMetrics.width + Style.space(root.batteryDisplayMode === 2 ? 82 : 30)) : Style.bar.iconSlot
+    slotSize: root.barBatteryVisible ? (bar && bar.vertical ? Style.space(root.batteryDisplayMode === 2 ? (pods.caseBatterySupported ? 112 : 76) : 42) : batteryTextMetrics.width + Style.space(root.batteryDisplayMode === 2 ? (pods.caseBatterySupported ? 82 : 55) : 30)) : Style.bar.iconSlot
     opticalSize: slotSize
     tooltipText: ""
     iconComponent: Component {
@@ -467,7 +467,8 @@ Panel {
             columnSpacing: Style.space(8)
             rowSpacing: Style.space(4)
             Repeater {
-              model: [{kind: "left", level: pods.leftLevel}, {kind: "right", level: pods.rightLevel}, {kind: "case", level: pods.caseLevel}]
+              model: [{kind: "left", level: pods.leftLevel}, {kind: "right", level: pods.rightLevel}]
+                .concat(pods.caseBatterySupported ? [{kind: "case", level: pods.caseLevel}] : [])
               GridLayout {
                 required property var modelData
                 Layout.alignment: Qt.AlignCenter
@@ -764,7 +765,7 @@ Panel {
             spacing: Style.space(8)
             BatteryCell { width: parent.width; label: "Left"; level: pods.leftLevel; charging: pods.leftCharging }
             BatteryCell { width: parent.width; label: "Right"; level: pods.rightLevel; charging: pods.rightCharging }
-            BatteryCell { width: parent.width; label: "Case"; level: pods.caseLevel }
+            BatteryCell { width: parent.width; label: "Case"; level: pods.caseLevel; visible: pods.caseBatterySupported }
           }
 
           PanelSeparator {
