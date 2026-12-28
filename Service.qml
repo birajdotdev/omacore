@@ -15,6 +15,7 @@ Item {
   property string ancMode: ""
   property int leftLevel: Model.LEVEL_UNKNOWN
   property int rightLevel: Model.LEVEL_UNKNOWN
+  property bool caseBatterySupported: false
   property int caseLevel: Model.LEVEL_UNKNOWN
   property bool leftCharging: false
   property bool rightCharging: false
@@ -308,6 +309,7 @@ Item {
     lastError = ""
     leftLevel = status.leftLevel
     rightLevel = status.rightLevel
+    caseBatterySupported = status.caseBatterySupported
     caseLevel = status.caseLevel
     leftCharging = status.leftCharging
     rightCharging = status.rightCharging

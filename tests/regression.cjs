@@ -328,6 +328,15 @@ assert.equal(model.barBatteryText(0, 90, 80, 100), '');
 assert.equal(model.barBatteryText(1, 90, 80, 100), '80%');
 assert.equal(model.barBatteryText(1, -1, -1, 60), '60%');
 assert.equal(model.barBatteryText(2, 90, -1, 100), 'L 90% · R — · C 100%');
+assert.equal(model.barBatteryText(2, 90, -1, 100, true), 'L 90% · R — · C 100%');
+assert.equal(model.barBatteryText(2, 90, -1, -1, false), 'L 90% · R —');
+assert.equal(model.statusFromMap({caseBatteryLevel:'8/10'}).caseBatterySupported, true);
+assert.equal(model.statusFromMap({caseBatteryLevel:'8/10'}).caseLevel, 80);
+assert.equal(model.statusFromMap({batteryLevelLeft:'8/10'}).caseBatterySupported, false);
+assert.equal(model.statusFromMap({}).leftLevel, -1);
+assert.equal(model.statusFromMap({}).rightLevel, -1);
+assert.equal(model.barBatteryText(2, -1, -1, -1, false), 'L — · R —');
+assert.equal(model.defaultStatus().caseBatterySupported, false);
 
 // Bluetooth names remain data through discovery, parsing and Qt Quick rendering.
 require('./bluetooth_names.cjs');
